@@ -17,9 +17,12 @@ $banner = "Student Grades Portal";
 // Include the header on this page to start the session, output buffering, and load functions.php
 include("./includes/header.php");
 
-// Grab any flash message passed from another page (like logout or grades) and then clear it
+// Grab any flash message passed from another page (like logout or grades) and displays it
 $msg = isset($_SESSION['message']) ? $_SESSION['message'] : "";
+// set the session message to an empty string to prevent it from being displayed again
 $_SESSION['message'] = "";
+
+
 
 // define a variable to hold any login error messages
 $error = "";

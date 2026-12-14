@@ -3,7 +3,10 @@
 Name: Andrew Filson Jr
 File: grades.php
 Date: Nov 29th 2026
+Updated: Dec 14th 2026
 Course: Intermediate Web Dev
+@author: Andrew Filson Jr
+@version 1.3 (December 14, 2026)
 Desc: A page that displays student records of the courses they've taken and their results
 */
 
@@ -11,32 +14,52 @@ Desc: A page that displays student records of the courses they've taken and thei
 $title = "Student Records";
 $file = "grades.php";
 $description = "displays student records of the courses they've taken and their results";
-$date = "November 29th 2026";
+$date = "December 14th 2026";
 $banner = "Student Grades Portal";
 
 //connect to header
 include("./includes/header.php");
+
+// Only allow logged-in students to view this page
+if (!isset($_SESSION['user'])) {
+    $_SESSION['message'] = "You must be logged in to view your grades.";
+    // redirect to login page, clear the buffer and exit the current script
+    header("Location: ./login.php");
+    ob_flush();
+    exit();
+}
+
+// Grab any flash message passed from another page (like logout or grades) and displays it
+$msg = isset($_SESSION['message']) ? $_SESSION['message'] : "";
+// set the session message to an empty string to prevent it from being displayed again
+$_SESSION['message'] = "";
 
 $output = "";
 
 // Validate the URL to see if an ID was provided, if not an error code is provided with an example of valid input
 // multiple checks here to avoid crashes on invalid decimal input, text, etc.
 if (!isset($_GET["id"]) || $_GET["id"] == "" || filter_var($_GET["id"], FILTER_VALIDATE_INT) === false) {
+    // print the header
     $output .= "<h1>Student Grade Records</h1>";
 
+    // check if we need to display any form of error msg based off user provided input
     if (isset($_GET["id"]) && $_GET["id"] != "" && !is_numeric($_GET["id"])) {
         $output .= "<h2>ERROR: Please enter numbers only (ex. 100662941)</h2>";
     } elseif (isset($_GET["id"]) && is_numeric($_GET["id"])) {
         $output .= "<h2>ERROR: Please enter only whole numbers, no decimals (ex. 100662941)</h2>";
     }
 
+    // default image for student card 
     $output .= '<img src="./assets/default-grade.jpeg" alt="image of a blank student card, default image" width="900" height="400" />';
+    // example guidance
     $output .= "<p>Please enter a valid numeric student ID in the URL or search bar below (ex. 100662941).</p>";
 } else {
+    // grab user id from url, its displayed on frontend as student id
     $student_id = $_GET["id"];
 
     // Pg execute sql statement for getting student records
     $student_result = pg_execute($conn, "get_student_info", array($student_id));
+    // count the number of rows in the resultset
     $student_records = pg_num_rows($student_result);
 
     // If they cannot be found in the system at all
@@ -106,7 +129,8 @@ $output .= '<input type="text" id="id" name="id" placeholder="e.x. 100900033" re
 $output .= '<button type="submit">Submit</button>';
 $output .= '</form>';
 
-echo $output; // Display the output
+// prints output to page
+echo $output;
 
 include("./includes/footer.php");
 ?>
