@@ -79,6 +79,7 @@ pg_prepare(
     // This query will update the last_access field of a user to the current timestamp
     // using the user_id to identify the user
     "UPDATE users
+    -- the user's last_access field is updated to the current timestamp
      SET last_access = CURRENT_TIMESTAMP
      -- user id is grabbed from the users login attempt
      WHERE user_id = $1"
