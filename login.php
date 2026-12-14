@@ -102,6 +102,28 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             echo '<div class="alert alert-danger">' . htmlspecialchars($error) . '</div>';
         }
         ?>
+
+        <!-- Self-referring login form that submits back to login.php in POST mode -->
+        <form method="POST" action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>">
+            <div class="mb-3">
+                <!-- student id input, a label and input box for student id-->
+                <label for="student_id" class="form-label">Student ID</label>
+                <!--
+                    value is set to php echo, which will echo out the value of $student_id based off user input
+                    if student_id contains any funny chars which break the page then htmlspecialchars will
+                    prevent that
+                -->
+                <input type="text" class="form-control" id="student_id" name="student_id"
+                    value="<?php echo htmlspecialchars($student_id); ?>" placeholder="e.g. 100900000" required />
+            </div>
+            <div class="mb-3">
+                <!-- password input, a label and password input box for default hidden characters -->
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" id="password" name="password" required />
+            </div>
+            <!-- Submit button with the word "login" as content-->
+            <button type="submit" class="btn btn-primary">Login</button>
+        </form>
     </div>
 </div>
 

@@ -62,7 +62,6 @@ require("./includes/functions.php");
                     } else {
                         // This is for logged out users 
                         ?>
-                        ?>
                         <!-- Logged out links -->
                         <li class="nav-item"><a class="nav-link<?php if ($file == 'login.php')
                             echo ' active'; ?>" href="login.php">Login</a></li>
