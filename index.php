@@ -29,7 +29,7 @@ include("./includes/header.php");
             </div>
             <!-- Call to Action-->
             <div class="card text-white bg-secondary my-5 py-4 text-center">
-                <div class="card-body"><p class="text-white m-0">To check your grades you will need to go to the grades page and add "?id="STUDENTIDNUM" at the end of the url, then reload the page.</p></div>
+                <div class="card-body"><p class="text-white m-0">To check your grades you will need to go to the grades page, login and view your info.</p></div>
             </div>
             <!-- Content Row-->
             <div class="row gx-4 gx-lg-5 mb-5">

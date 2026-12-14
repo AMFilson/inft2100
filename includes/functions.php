@@ -31,7 +31,7 @@ pg_prepare(
 pg_prepare(
     $conn,
     "get_student_grades",
-    "SELECT marks.course_code, courses.course_name, MAX(marks.final_mark) AS final_grades, MAX(marks.achieved_at) AS completion_date
+    "SELECT marks.course_code, courses.course_name, MAX(marks.final_mark) AS "Final Grades", MAX(marks.achieved_at) AS "Completion Date"
      FROM marks
      INNER JOIN courses ON marks.course_code = courses.course_code
      WHERE marks.student_id = $1
