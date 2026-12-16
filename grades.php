@@ -86,7 +86,7 @@ if ($records == 0) {
     // table header/title
     $output .= "<h2>Final Course Marks</h2>";
     // table itself
-    $output .= '<table border="1" width="100%">';
+    $output .= '<table class="table table-bordered">';
     // table field names
     $output .= "<tr><th>Course Code</th><th>Course Name</th><th>Highest Grade</th><th>Date Achieved</th></tr>";
 
