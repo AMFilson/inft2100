@@ -106,4 +106,21 @@ pg_prepare(
     -- user input will be plugged into position 1 and 2 accordingly
      VALUES ($1, $2)"
 );
+
+// pulled and modified from the php_file_handling slides
+function log_activity($message)
+{
+    // Get current date and time formatted like the example
+    $now = date("Y-m-d G:i:s");
+
+    // Open activity.log in append mode 'a' so new entries are added to the end of the file
+    $handle = fopen("./logs/activity.log", "a");
+
+    // Only write and close if the file opened without an error
+    if ($handle) {
+        fwrite($handle, $now . " - " . $message . "\n");
+        fclose($handle);
+    }
+}
+
 ?>

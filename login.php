@@ -40,6 +40,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // filter_validate_int validates that the student_id is an integer before querying PostgreSQL
     if ($student_id == "" || $password == "" || filter_var($student_id, FILTER_VALIDATE_INT) === false) {
         $error = "Login failed, please enter in a valid Student ID and password or signup.";
+        // Log the failed login attempt to logs/activity.log
+        log_activity("Login Failed, using invalid Student ID format: " . $student_id);
     } else {
         // Execute the user_login prepared statement from functions.php
         // this will query the user table for the provided student ID
@@ -48,6 +50,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         // If no matching student ID was found in the database
         if (pg_num_rows($result) == 0) {
             $error = "Login failed, please enter in a valid Student ID and password.";
+            // Log the failed login attempt to logs/activity.log
+            log_activity("Login Failed, using Student ID that does not exist: " . $student_id);
         } else {
             // Grab the user record as an associative array
             $user = pg_fetch_assoc($result);
@@ -69,6 +73,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 // gets the current timestamp in seconds then,
                 // multiplies it by 60sec * 60min * 24hrs * 30days to get 30 days in seconds
                 setcookie("LOGIN_COOKIE", $student_id, time() + 60 * 60 * 24 * 30);
+                // log a successful login attempt to the activity log
+                log_activity("Login successful, using Student ID: " . $student_id . ", " . $user['first_name'] . " " . $user['last_name']);
 
                 // Redirect to the grades dashboard after a successful login
                 header("Location: ./grades.php");
@@ -80,6 +86,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             } else {
                 // Password did not match the hash
                 $error = "Login unsuccessful. Invalid Student ID or password.";
+                log_activity("Login failed, using Student ID: " . $student_id . " Incorrect password provided");
             }
         }
     }

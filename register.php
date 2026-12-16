@@ -166,6 +166,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             if (!$insert_student_result) {
                 $errors[] = "User created, but there was a problem saving student program info.";
             } else {
+
+                // Log the successful registration to logs/activity.log
+                log_activity("Registration Successful, Student ID: " . $new_user_id . " " . $first_name . " " . $last_name . ", " . $email . " ");
                 // Store success message with their new Student ID and redirect to login.php
                 $_SESSION['message'] = "Registration successful! Your Student ID is " . $new_user_id . ". Please log in to access your account information.";
                 header("Location: ./login.php");

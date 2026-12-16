@@ -17,6 +17,11 @@ $banner = "Student Grades Portal";
 // Connect to the header (starts the existing session and turns on output buffering)
 include("./includes/header.php");
 
+// Log the logout event before clearing the session so we have full context of user logout history
+if (isset($_SESSION['user'])) {
+    log_activity("Logout successful, Student ID: " . $_SESSION['user']['user_id'] . ", " . $_SESSION['user']['first_name'] . " " . $_SESSION['user']['last_name']);
+}
+
 // Clear all variables stored in the current session
 session_unset();
 
