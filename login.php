@@ -2,7 +2,7 @@
 /**
  * Login page that authenticates existing students using sessions, cookies, and bcrypt password verification
  *
- * PHP version 8.1
+ * PHP version 8.1.30
  *
  * @author  Andrew Filson Jr <andrew.filsonjr@dcmail.ca>
  * @version 1.0 (December 14, 2026)

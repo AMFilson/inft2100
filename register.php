@@ -2,7 +2,7 @@
 /**
  * Page used to register a new user into the student grades portal
  *
- * PHP version 8.1
+ * PHP version 8.1.30
  *
  * @author  Andrew Filson Jr <andrew.filsonjr@dcmail.ca>
  * @version 1.0 (December 15, 2026)

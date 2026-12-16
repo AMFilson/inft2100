@@ -10,7 +10,7 @@
  * Model used for AI generation was Gemini 4 Neon Medium thinking:
  * Google. (2026). Gemini [Large language model]. https://gemini.google.com/
  *
- * PHP version 8.1
+ * PHP version 8.1.30
  *
  * @author  Andrew Filson Jr <andrew.filsonjr@dcmail.ca>
  * @version 1.0 (December 16, 2026)

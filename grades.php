@@ -2,7 +2,7 @@
 /**
  * A page that displays student records of the courses they've taken and their results
  *
- * PHP version 8.1
+ * PHP version 8.1.30
  *
  * @author  Andrew Filson Jr <andrew.filsonjr@dcmail.ca>
  * @version 1.0 (November 29, 2026)

@@ -2,7 +2,7 @@
 /**
  * Logs the current user out by clearing and destroying the session, then redirects to login.php
  *
- * PHP version 8.1
+ * PHP version 8.1.30
  *
  * @author  Andrew Filson Jr <andrew.filsonjr@dcmail.ca>
  * @version 1.0 (December 14, 2026)

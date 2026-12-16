@@ -2,7 +2,7 @@
 /**
  * Contains the functions for connecting to the database and getting any relevant student records via sql statements
  *
- * PHP version 8.1
+ * PHP version 8.1.30
  *
  * @author  Andrew Filson Jr <andrew.filsonjr@dcmail.ca>
  * @version 1.0 (November 29, 2026)

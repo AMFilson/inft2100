@@ -2,7 +2,7 @@
 /**
  * A footer containing any references to any javascript that runs and the footer itself
  *
- * PHP version 8.1
+ * PHP version 8.1.30
  *
  * @author  Andrew Filson Jr <andrew.filsonjr@dcmail.ca>
  * @version 1.0 (November 29, 2026)
