@@ -1,11 +1,12 @@
 <?php
-/*
-Name: Andrew Filson Jr
-File: register.php
-Date: Dec 15th 2026
-Course: Intermediate Web Dev
-Desc: page used to register a new user into the student grades portal
-*/
+/**
+ * Page used to register a new user into the student grades portal
+ *
+ * PHP version 8.1
+ *
+ * @author  Andrew Filson Jr <andrew.filsonjr@dcmail.ca>
+ * @version 1.0 (December 15, 2026)
+ */
 
 // Variables for title, file, desc, date and banner
 $title = "Register";
@@ -216,7 +217,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <label for="last_name" class="form-label">Last Name</label>
                 <!-- value sticky so it doesnt clear upon submission -->
                 <input type="text" class="form-control" id="last_name" name="last_name"
-                    value=" <?php echo htmlspecialchars($last_name); ?>" />
+                    value="<?php echo htmlspecialchars($last_name); ?>" />
             </div>
             <div class="mb-3">
                 <!-- dont want to save password, so ensuring both this and confirm password have no value -->
@@ -232,7 +233,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <label for="birth_date" class="form-label">Birth Date</label>
                 <!-- value sticky so it doesnt clear upon submission -->
                 <input type="date" class="form-control" id="birth_date" name="birth_date"
-                    value=" <?php echo htmlspecialchars($birth_date); ?>" />
+                    value="<?php echo htmlspecialchars($birth_date); ?>" />
             </div>
             <div class="mb-3">
                 <label class="form-label d-block">Program</label>
@@ -259,4 +260,3 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <!-- Connect this page to the footer -->
 <?php
 include("./includes/footer.php");
-?>

@@ -1,11 +1,12 @@
 <?php
-/*
-Name: Andrew Filson Jr
-File: login.php
-Date: Dec 14th 2026
-Course: Intermediate Web Dev
-Desc: Login page that authenticates existing students using sessions, cookies, and bcrypt password verification
-*/
+/**
+ * Login page that authenticates existing students using sessions, cookies, and bcrypt password verification
+ *
+ * PHP version 8.1
+ *
+ * @author  Andrew Filson Jr <andrew.filsonjr@dcmail.ca>
+ * @version 1.0 (December 14, 2026)
+ */
 
 // Variables for title, file, desc, date and banner
 $title = "Login";
@@ -140,4 +141,3 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <!-- Connect this page to the footer -->
 <?php
 include("./includes/footer.php");
-?>

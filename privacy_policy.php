@@ -1,18 +1,19 @@
 <?php
-/*
-Name: Andrew Filson Jr
-File: privacy_policy.php
-Date: Dec 16th 2026
-Course: Intermediate Web Dev
-Desc: Privacy Policy page explaining what student data is collected and how it is protected
-
-    Generation Note: The Privacy Policy text below was generated with AI assistance
-    and tailored to Andrew's Student Grades Portal following Nolo's privacy policy guidelines:
-    Legagneur, J. G. (n.d.). What to include in your website's privacy policy. Nolo.
-    https://www.nolo.com/legal-encyclopedia/what-to-include-in-your-website-s-privacy-policy.html.
-    Model used for AI generation was Gemini 4 Neon Medium thinking:
-    Google. (2026). Gemini [Large language model]. https://gemini.google.com/
-*/
+/**
+ * Privacy Policy page explaining what student data is collected and how it is protected
+ *
+ * Generation Note: The Privacy Policy text below was generated with AI assistance
+ * and tailored to Andrew's Student Grades Portal following Nolo's privacy policy guidelines:
+ * Legagneur, J. G. (n.d.). What to include in your website's privacy policy. Nolo.
+ * https://www.nolo.com/legal-encyclopedia/what-to-include-in-your-website-s-privacy-policy.html
+ * Model used for AI generation was Gemini 4 Neon Medium thinking:
+ * Google. (2026). Gemini [Large language model]. https://gemini.google.com/
+ *
+ * PHP version 8.1
+ *
+ * @author  Andrew Filson Jr <andrew.filsonjr@dcmail.ca>
+ * @version 1.0 (December 16, 2026)
+ */
 
 // Variables for title, file, desc, date and banner
 $title = "Privacy Policy";
@@ -52,29 +53,28 @@ include("./includes/header.php");
 
     <h2 class="h4 mt-4">3. Cookies and Sessions</h2>
     <p>
-        This website uses PHP sessions to keep you signed in as you move between pages. When you
-        successfully log in, the portal also sets a functional cookie named <code>LOGIN_COOKIE</code>
-        that stores your Student ID for 30 days so the login form can pre-fill your ID on future visits.
-        We do not use third-party advertising or tracking cookies.
+        This website uses server-side sessions to keep you signed in as you move between pages.
+        When you successfully log in, the portal also sets a functional cookie that remembers your
+        Student ID for 30 days so the login form can pre-fill your ID on future visits. We do not
+        use third-party advertising or tracking cookies.
     </p>
 
     <h2 class="h4 mt-4">4. Data Storage and Security</h2>
     <p>
-        All student records are stored in a PostgreSQL database and accessed exclusively through
-        parameterized prepared statements. Passwords are protected with bcrypt hashing via PHP's
-        <code>password_hash()</code> and verified with <code>password_verify()</code>. We do not
-        sell, rent, or share your personal information with third parties.
+        All student records are stored in a secure database and accessed through
+        secure database queries. Passwords are protected using bcrypt hashing so your
+        plain-text password is never stored. We do not sell, rent, or share your personal
+        information with third parties.
     </p>
 
     <h2 class="h4 mt-4">5. Policy Updates and Contact</h2>
     <p>
         This Privacy Policy may be updated as new portal features are added. Any updates will be
         posted on this page with a revised date. If you have questions about your data or account,
-        please contact the portal administrator at <code>support@studentgradesportal.example</code>.
+        please contact the portal administrator at <code>andrewfilson@studentgradesportal.com</code>.
     </p>
 </div>
 
 <!-- Connect this page to the footer -->
 <?php
 include("./includes/footer.php");
-?>

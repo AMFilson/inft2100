@@ -1,11 +1,13 @@
 <?php
-/* // Name: Andrew Filson Jr
-// File: header.php
-// Date: Nov 29th 2026
-// Updated: Dec 14 2026
-// Course: Intermediate Web Dev
-// Desc: A html header that is required by index.php in order to populate the header and nav bar 
-// */
+/**
+ * A html header that is required by index.php in order to populate the header and nav bar
+ *
+ * PHP version 8.1
+ *
+ * @author  Andrew Filson Jr <andrew.filsonjr@dcmail.ca>
+ * @version 1.0 (November 29, 2026)
+ * @version 2.0 (December 14, 2026)
+ */
 
 // Start the session so every page can track if a user is logged in
 session_start();

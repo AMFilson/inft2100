@@ -1,10 +1,13 @@
 <?php
-/* // Name: Andrew Filson Jr
-// File: footer.php
-// Date: Nov 29th 2026
-// Course: Intermediate Web Dev
-// Desc: A footer containing any references to any javascript that runs and the footer itself
-// */
+/**
+ * A footer containing any references to any javascript that runs and the footer itself
+ *
+ * PHP version 8.1
+ *
+ * @author  Andrew Filson Jr <andrew.filsonjr@dcmail.ca>
+ * @version 1.0 (November 29, 2026)
+ * @version 2.0 (December 14, 2026)
+ */
 ?>
 </div>
 <!-- Footer-->

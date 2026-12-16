@@ -1,19 +1,20 @@
 <?php
-/*
-Name: Andrew Filson Jr
-File: aup.php
-Date: Dec 16th 2026
-Course: Intermediate Web Dev
-Desc: Acceptable Use Policy page for Student Grades Portal\
-
-    Generation Note: The Acceptable Use Policy text below was generated with AI assistance
-    and adapted for this fictional student grades portal using Durham College's
-    ADMIN-206 Acceptable Use of Information Technology policy as a structural reference:
-    Durham College. (2026, November). Acceptable use of information technology (Policy No. ADMIN-206).
-    https://www.durhamcollege.ca/wp-content/uploads/ADMIN-206-Acceptable-Use-of-IT.pdf
-    Model used for AI generation was Gemini 4 Neon Medium thinking:
-    Google. (2026). Gemini [Large language model]. https://gemini.google.com/
-*/
+/** 
+ * Acceptable Use Policy page for Student Grades Portal
+ *
+ * Generation Note: The Acceptable Use Policy text below was generated with AI assistance
+ * and adapted for this fictional student grades portal using Durham College's
+ * ADMIN-206 Acceptable Use of Information Technology policy as a structural reference:
+ * Durham College. (2023, November). Acceptable use of information technology (Policy No. ADMIN-206).
+ * https://www.durhamcollege.ca/wp-content/uploads/ADMIN-206-Acceptable-Use-of-IT.pdf
+ * Model used for AI generation was Gemini 4 Neon Medium thinking:
+ * Google. (2026). Gemini [Large language model]. https://gemini.google.com/
+ *
+ * PHP version 8.1
+ *
+ * @author  Andrew Filson Jr <andrew.filsonjr@dcmail.ca>
+ * @version 1.0 (December 16, 2026)
+ */
 
 // Variables for title, file, desc, date and banner
 $title = "Acceptable Use Policy";
@@ -55,7 +56,7 @@ include("./includes/header.php");
         <li>Bypass or tamper with authentication checks, cookies, forms, or database queries (such as SQL injection or
             cross-site scripting attempts).</li>
         <li>Create fake or duplicate accounts using someone else's email address or identity.</li>
-        <li>Disrupt, overload, or interfere with the normal operation of the web server or PostgreSQL database.</li>
+        <li>Disrupt, overload, or interfere with the normal operation of the web server or underlying database.</li>
     </ul>
 
     <h2 class="h4 mt-4">4. Monitoring and Activity Logging</h2>
@@ -77,4 +78,3 @@ include("./includes/header.php");
 <!-- Connect this page to the footer -->
 <?php
 include("./includes/footer.php");
-?>

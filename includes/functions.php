@@ -1,11 +1,13 @@
 <?php
-/* // Name: Andrew Filson Jr
-// File: functions.php
-// Date: Nov 29th 2026
-// Updated: Dec 14th 2026
-// Course: Intermediate Web Dev
-// Desc: Contains the functions for connecting to the database and getting any relevant student records via sql statements
-// */
+/**
+ * Contains the functions for connecting to the database and getting any relevant student records via sql statements
+ *
+ * PHP version 8.1
+ *
+ * @author  Andrew Filson Jr <andrew.filsonjr@dcmail.ca>
+ * @version 1.0 (November 29, 2026)
+ * @version 2.0 (December 14, 2026)
+ */
 
 
 // Connect to database using a function named db_connect
@@ -123,4 +125,3 @@ function log_activity($message)
     }
 }
 
-?>

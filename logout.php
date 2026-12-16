@@ -1,11 +1,12 @@
 <?php
-/*
-Name: Andrew Filson Jr
-File: logout.php
-Date: Dec 14th 2026
-Course: Intermediate Web Dev
-Desc: Logs the current user out by clearing and destroying the session, then redirects to login.php
-*/
+/**
+ * Logs the current user out by clearing and destroying the session, then redirects to login.php
+ *
+ * PHP version 8.1
+ *
+ * @author  Andrew Filson Jr <andrew.filsonjr@dcmail.ca>
+ * @version 1.0 (December 14, 2026)
+ */
 
 // Variables for title, file, desc, date and banner (needed by header.php)
 $title = "Logout";
@@ -38,4 +39,3 @@ $_SESSION['message'] = "You have successfully logged out";
 header("Location: ./login.php");
 ob_flush();
 exit();
-?>

@@ -1,12 +1,13 @@
 <?php
-/*
-Name: Andrew Filson Jr
-File: grades.php
-Date: Nov 29th 2026
-Updated: Dec 14th 2026
-Course: Intermediate Web Dev
-Desc: A page that displays student records of the courses they've taken and their results
-*/
+/**
+ * A page that displays student records of the courses they've taken and their results
+ *
+ * PHP version 8.1
+ *
+ * @author  Andrew Filson Jr <andrew.filsonjr@dcmail.ca>
+ * @version 1.0 (November 29, 2026)
+ * @version 2.0 (December 14, 2026)
+ */
 
 // variables for title, file, desc, date and banner
 $title = "Student Records";
@@ -104,4 +105,3 @@ if ($records == 0) {
 echo $output;
 
 include("./includes/footer.php");
-?>
