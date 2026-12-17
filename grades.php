@@ -35,7 +35,7 @@ $_SESSION['message'] = "";
 $output = "";
 
 // Display a session message at the top, if there is one
-if ($msg != "") {
+if ($msg !== "") {
     $output .= '<div class="alert alert-info mt-4">' . htmlspecialchars($msg) . '</div>';
 }
 
@@ -79,14 +79,14 @@ $output .= "<p>Enrolment Date: " . $enrol_date . "</p>";
 $output .= "<p>Last Access: " . $last_access . "</p>";
 
 // For first semester students if they have yet to have any grades
-if ($records == 0) {
+if ($records === 0) {
     $output .= '<img src="./assets/no-grades.jpeg" alt="image of a blank report card, in the shape of a student card" width="900" height="400" />';
     $output .= "<p>No grades available yet. Please try again after final exam grades have been provided.</p>";
 } else {
     // table header/title
     $output .= "<h2>Final Course Marks</h2>";
     // table itself
-    $output .= '<table class="table table-bordered">';
+    $output .= '<table class="table table-striped table-bordered">';
     // table field names
     $output .= "<tr><th>Course Code</th><th>Course Name</th><th>Highest Grade</th><th>Date Achieved</th></tr>";
 
@@ -103,5 +103,4 @@ if ($records == 0) {
 
 // Display the output
 echo $output;
-
 include("./includes/footer.php");

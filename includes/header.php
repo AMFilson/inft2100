@@ -50,24 +50,24 @@ require("./includes/functions.php");
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
                     <!-- Home Link -->
-                    <li class="nav-item"><a class="nav-link<?php if ($file == 'index.php')
+                    <li class="nav-item"><a class="nav-link<?php if ($file === 'index.php')
                         echo ' active'; ?>" href="index.php">Home</a></li>
 
                     <!-- Logged in links -->
                     <!-- This checks if the user is logged in and if they are, it shows the logged in links -->
                     <?php if (isset($_SESSION['user'])) { ?>
-                        <li class="nav-item"><a class="nav-link<?php if ($file == 'grades.php')
+                        <li class="nav-item"><a class="nav-link<?php if ($file === 'grades.php')
                             echo ' active'; ?>" href="grades.php">Dashboard</a></li>
-                        <li class="nav-item"><a class="nav-link<?php if ($file == 'logout.php')
+                        <li class="nav-item"><a class="nav-link<?php if ($file === 'logout.php')
                             echo ' active'; ?>" href="logout.php">Log out</a></li>
                         <?php
                     } else {
                         // This is for logged out users 
                         ?>
                         <!-- Logged out links -->
-                        <li class="nav-item"><a class="nav-link<?php if ($file == 'login.php')
+                        <li class="nav-item"><a class="nav-link<?php if ($file === 'login.php')
                             echo ' active'; ?>" href="login.php">Login</a></li>
-                        <li class="nav-item"><a class="nav-link<?php if ($file == 'register.php')
+                        <li class="nav-item"><a class="nav-link<?php if ($file === 'register.php')
                             echo ' active'; ?>" href="register.php">Register</a></li>
                         <?php
                     }

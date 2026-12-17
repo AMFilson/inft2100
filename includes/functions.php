@@ -10,7 +10,9 @@
  */
 
 
-// Connect to database using a function named db_connect
+/* 
+ * Connect to database using a function named db_connect 
+ */
 function db_connect()
 {
     // connection string - this is the info that connects to the database
@@ -110,6 +112,15 @@ pg_prepare(
 );
 
 // pulled and modified from the php_file_handling slides
+/*
+ * Logs any attempts to login, register for an account, and logout of an account
+ * to a serverside file named activity.log, which can be used for debugging
+ * and tracking user activity
+ * 
+ * @param string $message
+ *      A message to be logged to the activity.log file
+ * 
+ */
 function log_activity($message)
 {
     // Get current date and time formatted like the example

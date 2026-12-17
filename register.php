@@ -39,7 +39,7 @@ $errors = array();
 $possible_programs = array("CPGA", "CPGM");
 
 // Check if the form was submitted in POST mode
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
     // Grab and trim whitespace from form inputs
     $email = isset($_POST['email']) ? trim($_POST['email']) : "";
     $first_name = isset($_POST['first_name']) ? trim($_POST['first_name']) : "";
@@ -50,7 +50,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $program_code = isset($_POST['program_code']) ? trim($_POST['program_code']) : "";
 
     // Validate email the max chars set top match database design in create users table
-    if ($email == "") {
+    if ($email === "") {
         // if no valid input display an error
         $errors[] = "Email address is required.";
         // if email address is invalid display an error
@@ -66,7 +66,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     // Validate first name the max chars set top match database design in create users table
-    if ($first_name == "") {
+    if ($first_name === "") {
         // if first name is empty display an error
         $errors[] = "First name is required.";
     } elseif (strlen($first_name) > 50) {
@@ -76,7 +76,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     // Validate last name the max chars set top match database design in create users table
-    if ($last_name == "") {
+    if ($last_name === "") {
         // if last name is empty display an error
         $errors[] = "Last name is required.";
     } elseif (strlen($last_name) > 50) {
@@ -86,7 +86,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     // Validate password must be within the defined char range
-    if ($password == "") {
+    if ($password === "") {
         $errors[] = "Password is required.";
     } elseif (strlen($password) < 8) {
         // over under char limit, clear invalid input so they can try again
@@ -99,16 +99,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     // Validate confirm password must be the same as password
-    if ($confirm_password == "") {
+    if ($confirm_password === "") {
         $errors[] = "Please confirm your password.";
-    } elseif ($password != $confirm_password) {
+    } elseif ($password !== $confirm_password) {
         // no match clear and retry
         $errors[] = "Passwords do not match. Please try again.";
         $confirm_password = "";
     }
 
     // Validate birth date 
-    if ($birth_date == "") {
+    if ($birth_date === "") {
         // if an empty field display error
         $errors[] = "Birth date is required.";
     } else {
@@ -117,7 +117,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         // validate that each element contains a number and that the date is valid
         // This is so dumb, since HTML orders date in Y-M-D but checkdate() formats in M-D-Y 
         // I have to sort my splitcheck accordingly else it wont work
-        if (count($birthday_split) != 3 || !checkdate((int) $birthday_split[1], (int) $birthday_split[2], (int) $birthday_split[0])) {
+        if (count($birthday_split) !== 3 OR !checkdate((int) $birthday_split[1], (int) $birthday_split[2], (int) $birthday_split[0])) {
             $errors[] = "Invalid birth date entered: " . $birth_date;
             $birth_date = "";
             // if date is in the future display error and clear 
@@ -128,13 +128,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     // Validate program radio button selection
-    if ($program_code == "" || !in_array($program_code, $possible_programs)) {
+    // switched all || to OR for better readability
+    if ($program_code === "" OR !in_array($program_code, $possible_programs)) {
         $errors[] = "Please select a valid program (CPGA or CPGM).";
         $program_code = "";
     }
 
     // If all fields passed validation, hash password and insert into users then students
-    if (count($errors) == 0) {
+    if (count($errors) === 0) {
         // Hash the plain-text password using bcrypt before inserting
         $hashed_password = password_hash($password, PASSWORD_BCRYPT);
 
@@ -240,14 +241,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <div class="form-check">
                     <!-- if cpga was selected, then it remains checked -->
                     <input class="form-check-input" type="radio" name="program_code" id="program_cpga" value="CPGA"
-                        <?php if ($program_code == "CPGA")
+                        <?php if ($program_code === "CPGA")
                             echo "checked"; ?> />
                     <label class="form-check-label" for="program_cpga">CPGA - Computer Programming and Analysis</label>
                 </div>
                 <div class="form-check">
                     <!-- if cpgm was selected, then it remains checked -->
                     <input class="form-check-input" type="radio" name="program_code" id="program_cpgm" value="CPGM"
-                        <?php if ($program_code == "CPGM")
+                        <?php if ($program_code === "CPGM")
                             echo "checked"; ?> />
                     <label class="form-check-label" for="program_cpgm">CPGM - Computer Programming</label>
                 </div>

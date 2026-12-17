@@ -32,14 +32,14 @@ $error = "";
 $student_id = isset($_COOKIE['LOGIN_COOKIE']) ? $_COOKIE['LOGIN_COOKIE'] : "";
 
 // Check if the form was submitted in POST mode
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
     // Grab and trim whitespace from the form inputs
     $student_id = trim($_POST['student_id']);
     $password = trim($_POST['password']);
 
     // Make sure both fields were filled in for student ID and password
     // filter_validate_int validates that the student_id is an integer before querying PostgreSQL
-    if ($student_id == "" || $password == "" || filter_var($student_id, FILTER_VALIDATE_INT) === false) {
+    if ($student_id === "" OR $password === "" OR filter_var($student_id, FILTER_VALIDATE_INT) === false) {
         $error = "Login failed, please enter in a valid Student ID and password or signup.";
         // Log the failed login attempt to logs/activity.log
         log_activity("Login Failed, using invalid Student ID format: " . $student_id);
@@ -49,7 +49,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $result = pg_execute($conn, "user_login", array($student_id));
 
         // If no matching student ID was found in the database
-        if (pg_num_rows($result) == 0) {
+        if (pg_num_rows($result) === 0) {
             $error = "Login failed, please enter in a valid Student ID and password.";
             // Log the failed login attempt to logs/activity.log
             log_activity("Login Failed, using Student ID that does not exist: " . $student_id);
@@ -102,14 +102,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         <!-- PHP logic to display any session message (e.g. after logging out or being redirected) -->
         <?php
-        if ($msg != "") {
+        if ($msg !== "") {
             echo '<div class="alert alert-info">' . htmlspecialchars($msg) . '</div>';
         }
         ?>
 
         <!-- PHP logic to display any login error messages -->
         <?php
-        if ($error != "") {
+        if ($error !== "") {
             echo '<div class="alert alert-danger">' . htmlspecialchars($error) . '</div>';
         }
         ?>
